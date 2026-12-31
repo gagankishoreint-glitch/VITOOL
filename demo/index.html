@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VITOOL demo — mock VTOP</title>
+<link rel="stylesheet" href="../extension/styles.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: #eef1f4; color: #21303d; }
+  .vtop-header { background: linear-gradient(#2f7fc4, #1f6db0); color: #fff; height: 54px; display: flex; align-items: center; padding: 0 16px; gap: 14px; }
+  .vtop-header .crest { font-weight: 800; font-size: 20px; letter-spacing: .5px; }
+  .vtop-header .campus { font-size: 14px; opacity: .92; }
+  .layout { display: flex; align-items: flex-start; }
+  .rail { width: 64px; flex: none; background: #fff; border-right: 1px solid #dbe2e8; padding: 10px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; position: sticky; top: 0; }
+  .rail a { font-size: 22px; text-decoration: none; padding: 8px; border-radius: 10px; }
+  .rail a:hover { background: #e8f1f8; }
+  main { flex: 1; padding: 18px 22px 60px; max-width: 1180px; }
+  h2 { font-size: 22px; margin: 26px 0 8px; }
+  h2:first-of-type { margin-top: 4px; }
+  .note { color: #5b6b78; font-size: 13px; margin: 0 0 12px; max-width: 760px; line-height: 1.5; }
+  table { border-collapse: collapse; background: #fff; width: 100%; font-size: 13px; box-shadow: 0 1px 3px rgba(16,42,67,.12); }
+  th { background: #4b5563; color: #fff; padding: 8px 10px; text-align: left; font-weight: 600; }
+  td { padding: 7px 10px; border-bottom: 1px solid #e5eaf0; }
+  tr:nth-child(even) td { background: #f8f9fb; }
+  .login-card { background:#fff; width: 360px; padding: 22px; border-radius: 10px; box-shadow: 0 2px 10px rgba(16,42,67,.15); }
+  .login-card h3 { margin: 0 0 14px; font-size: 16px; }
+  .login-card input { width: 100%; padding: 9px 10px; margin-bottom: 10px; border: 1px solid #9db8cc; border-radius: 4px; font-size: 14px; }
+  .login-card button { background:#2b7fb8; color:#fff; border:0; padding: 10px 20px; border-radius: 4px; font-weight:600; cursor:pointer; }
+  .demo-tag { display:inline-block; background:#1f6db0; color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; vertical-align: middle; margin-left: 8px; }
+</style>
+</head>
+<body>
+
+<div class="vtop-header">
+  <span>☰</span><span class="crest">VIT</span><span class="campus">(Vellore Campus)</span><span>⌂</span>
+  <!-- VITOOL's quick-nav bar is injected into this header -->
+</div>
+
+<div class="layout">
+  <nav class="rail">
+    <a href="#spotlight" title="Home">🏠</a>
+    <a href="#marks" title="Marks View">📊</a>
+    <a href="#attendance" title="Attendance">✅</a>
+    <a href="#coursepage" title="Course Page">📚</a>
+    <a href="#courses" title="DA Upload">📤</a>
+    <a href="#timetable" title="Time Table">🗓️</a>
+    <a href="#courses" title="Calendar">📅</a>
+    <a href="#login" title="Login / Captcha">🔒</a>
+  </nav>
+
+  <main>
+    <h2 id="spotlight">Spotlight <span class="demo-tag">MOCK VTOP — sample data</span></h2>
+    <p class="note">This page is <b>not</b> VTOP. It recreates VTOP-shaped tables and loads VITOOL's real
+      content scripts, so you can watch the quick-nav bar, the 75% attendance alerts, the marks
+      clone (note: VTOP's watched marks container is hidden by CSS only, never edited), the
+      Upcoming Dues column, the material-download toolbars, the exam-calendar buttons and the
+      captcha reader — all on harmless sample data.</p>
+
+    <h2 id="attendance">Attendance</h2>
+    <p class="note">Rows &amp; numbers from ViBoot's own screenshot. VITOOL appends the “75% Alert” column on the right.</p>
+    <table>
+      <tr><th>Sl.No</th><th>Course Code</th><th>Course Title</th><th>Course Type</th><th>Slot</th><th>Faculty Name</th><th>Attendance Type</th><th>Attended Classes</th><th>Total Classes</th><th>Attendance Percentage</th></tr>
+      <tr><td>1</td><td>BCS101L</td><td>Computer Programming: Java</td><td>Embedded Theory</td><td>T1</td><td>Dr A</td><td>Manual</td><td>10</td><td>11</td><td>91</td></tr>
+      <tr><td>2</td><td>BCS101P</td><td>Computer Programming Lab</td><td>Embedded Lab</td><td>L31+L32</td><td>Dr A</td><td>Manual</td><td>44</td><td>50</td><td>88</td></tr>
+      <tr><td>3</td><td>MAT1011</td><td>Calculus</td><td>Theory Only</td><td>T2</td><td>Dr B</td><td>Manual</td><td>36</td><td>36</td><td>100</td></tr>
+      <tr><td>4</td><td>PHY101P</td><td>Physics Lab</td><td>Lab Only</td><td>L5+L6</td><td>Dr C</td><td>Manual</td><td>24</td><td>24</td><td>100</td></tr>
+      <tr><td>5</td><td>CHY1001</td><td>Chemistry</td><td>Theory Only</td><td>T3</td><td>Dr D</td><td>Manual</td><td>30</td><td>35</td><td>86</td></tr>
+      <tr><td>6</td><td>CHY101P</td><td>Chemistry Lab</td><td>Lab Only</td><td>L7</td><td>Dr D</td><td>Manual</td><td>20</td><td>24</td><td>84</td></tr>
+      <tr><td>7</td><td>PHY1001</td><td>Physics</td><td>Lab Only</td><td>L9</td><td>Dr C</td><td>Manual</td><td>16</td><td>18</td><td>89</td></tr>
+      <tr><td>8</td><td>MAT1021</td><td>Algebra</td><td>Theory Only</td><td>T4</td><td>Dr B</td><td>Manual</td><td>36</td><td>47</td><td>77</td></tr>
+      <tr><td>9</td><td>BCS201</td><td>Data Structures</td><td>Theory Only</td><td>T5</td><td>Dr E</td><td>Manual</td><td>37</td><td>44</td><td>85</td></tr>
+      <tr><td>10</td><td>ENG1022</td><td>Technical Report Writing</td><td>Soft Skill</td><td>T6</td><td>Dr F</td><td>Manual</td><td>23</td><td>34</td><td>68</td></tr>
+    </table>
+
+    <h2 id="marks">Marks View</h2>
+    <p class="note">Theory scored 60/60 continuous weightage → expect “You need only 40 marks out of 100 in FAT…”.
+      The lab component mirrors ViBoot's screenshot (44 weightage, including VTOP's odd 0 for Assessment-2) → expect “Minimum marks required … is : 6”.</p>
+    <div id="fixedTableContainer">
+      <h3 style="margin:8px 0 6px">Engineering Physics — Theory Only</h3>
+      <table>
+        <tr><th>Mark Title</th><th>Max. Mark</th><th>Weightage %</th><th>Status</th><th>Scored Mark</th><th>Weightage Mark</th><th>Class Average</th></tr>
+        <tr><td>Continuous Assessment Test - I</td><td>30</td><td>15</td><td>Present</td><td>30.0</td><td>15</td><td></td></tr>
+        <tr><td>Continuous Assessment Test - II</td><td>50</td><td>15</td><td>Present</td><td>50.0</td><td>15</td><td></td></tr>
+        <tr><td>Digital Assignment - I</td><td>10</td><td>10</td><td>Present</td><td>10.0</td><td>10</td><td></td></tr>
+        <tr><td>Quiz - I</td><td>10</td><td>10</td><td>Present</td><td>10.0</td><td>10</td><td></td></tr>
+        <tr><td>Quiz - II</td><td>10</td><td>10</td><td>Present</td><td>10.0</td><td>10</td><td></td></tr>
+      </table>
+      <h3 style="margin:18px 0 6px">Basic Electronics Lab — Lab Only</h3>
+      <table>
+        <tr><th>Mark Title</th><th>Max. Mark</th><th>Weightage %</th><th>Status</th><th>Scored Mark</th><th>Weightage Mark</th><th>Class Average</th></tr>
+        <tr><td>Assessment - 1</td><td>10</td><td>10</td><td>Present</td><td>8.5</td><td>8.5</td><td></td></tr>
+        <tr><td>Assessment - 2</td><td>10</td><td>10</td><td>Present</td><td>10.0</td><td>0</td><td></td></tr>
+        <tr><td>Assessment - 3</td><td>10</td><td>10</td><td>Present</td><td>9.0</td><td>9</td><td></td></tr>
+        <tr><td>Assessment - 4</td><td>10</td><td>10</td><td>Present</td><td>9.0</td><td>9</td><td></td></tr>
+        <tr><td>Assessment - 5</td><td>20</td><td>20</td><td>Present</td><td>17.5</td><td>17.5</td><td></td></tr>
+      </table>
+    </div>
+
+    <h2 id="courses">DA Upload — Upcoming Dues</h2>
+    <p class="note">VITOOL reads each course page (here: data-URL pages with relative due dates) and fills the
+      “Upcoming Dues” column. Try the 📅/🗓 in a cell and the sync button above the table. Click the column header to sort.</p>
+    <table>
+      <tr><th>Course Title</th><th>Course Type</th><th>Faculty Name</th><th>Dashboard</th></tr>
+      <tr><td>Computer Programming: Java</td><td>ELA</td><td>Dr A - SCOPE</td><td><a class="dash" href="#">📁</a></td></tr>
+      <tr><td>Data Structures and Algorithms</td><td>TH</td><td>Dr E - SCOPE</td><td><a class="dash" href="#">📁</a></td></tr>
+      <tr><td>Digital Systems Design</td><td>TH</td><td>Dr G - SCOPE</td><td><a class="dash" href="#">📁</a></td></tr>
+      <tr><td>Technical Report Writing</td><td>LO</td><td>Dr F - SLS</td><td><a class="dash" href="#">📁</a></td></tr>
+      <tr><td>Environmental Sciences</td><td>OC</td><td>Dr H - SAS</td><td><a class="dash none" href="#">📁</a></td></tr>
+    </table>
+
+    <h2 id="coursepage">Course Page — Materials</h2>
+    <p class="note">Tick a checkbox, then “Download Selected” — files land in your Downloads folder with clean
+      names. “Download Course Plan” grabs the plan link by the table.</p>
+    <p><a id="courseplan" href="#">Download Course Plan</a></p>
+    <table>
+      <tr><th style="background:#2b7fb8">Lecture Day</th><th style="background:#2b7fb8">Lecture Topic</th><th style="background:#2b7fb8">Reference Material</th></tr>
+      <tr><td>MON</td><td>Java Programming: Introduction &amp; Setup</td><td><input type="checkbox"></td></tr>
+      <tr><td>MON</td><td>Variables, Data Types and Operators</td><td><input type="checkbox"> <a class="mat" href="#">Reference Material I</a><br><input type="checkbox"> <a class="mat" href="#">Reference Material II</a></td></tr>
+      <tr><td>TUE</td><td>Control Flow: Loops &amp; Conditionals</td><td><input type="checkbox"> <a class="mat" href="#">Reference Material I</a></td></tr>
+      <tr><td>WED</td><td>Arrays and Strings</td><td><input type="checkbox"> <a class="mat" href="#">Reference Material I</a></td></tr>
+      <tr><td>THU</td><td>Methods and Classes</td><td><input type="checkbox"> <a class="mat" href="#">Reference Material I</a></td></tr>
+    </table>
+
+    <h2 id="timetable">Exam Time Table</h2>
+    <p class="note">The sync button downloads an <code>.ics</code> of all exams; each row also gets a Google Calendar link.</p>
+    <table>
+      <tr><th>Course Code</th><th>Course Title</th><th>Exam Date</th><th>Exam Time</th><th>Venue</th></tr>
+      <tr><td>BCS101L</td><td>Computer Programming: Java</td><td>12-Jan-2027</td><td>09:00 AM - 12:00 PM</td><td>TT Ground Floor</td></tr>
+      <tr><td>MAT1011</td><td>Calculus</td><td>15-Jan-2027</td><td>02:00 PM - 05:00 PM</td><td>GDN 201</td></tr>
+      <tr><td>PHY1001</td><td>Physics</td><td>18-Jan-2027</td><td>09:00 AM - 12:00 PM</td><td>SMV 105</td></tr>
+    </table>
+
+    <h2 id="login">Login captcha (experimental reader)</h2>
+    <p class="note">A synthetic VTOP-style captcha. VITOOL's reader should fill the box — check it before “Sign in” (the demo button does nothing).</p>
+    <form class="login-card" onsubmit="return false">
+      <h3>V-TOP Login</h3>
+      <input type="text" placeholder="Username">
+      <input type="password" placeholder="Password">
+      <div style="display:flex;gap:8px;align-items:center">
+        <img id="demoCaptchaImg" alt="captcha" width="170" height="52" style="border:1px solid #dbe2e8; background:#fff">
+        <button type="button" id="demoCaptchaRefresh" title="regenerate">↻</button>
+      </div>
+      <input type="text" id="captchaInput" name="captcha" placeholder="Enter Captcha" style="margin-top:10px">
+      <button type="submit">Sign in</button>
+    </form>
+  </main>
+</div>
+
+<!-- chrome.* stubs so the real content scripts run outside an extension -->
+<script>
+  window.chrome = window.chrome || {
+    storage: {
+      local: {
+        get: function (defaults, cb) { cb({ vitoolSettings: (defaults && defaults.vitoolSettings) || {} }); },
+        set: function (obj, cb) { if (cb) cb(); }
+      },
+      onChanged: { addListener: function () {} }
+    },
+    runtime: {
+      lastError: null,
+      sendMessage: function (msg, cb) { if (cb) cb({ ok: false, error: 'demo: no background worker' }); }
+    }
+  };
+</script>
+
+<!-- demo data wiring (runs before main.js starts the modules) -->
+<script>
+  (function () {
+    function fmt(d) {
+      var mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+      return String(d.getDate()).padStart(2, '0') + '-' + mon + '-' + d.getFullYear();
+    }
+    function plusDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return d; }
+    function page(html) { return 'data:text/html;charset=utf-8,' + encodeURIComponent('<html><body>' + html + '</body></html>'); }
+
+    var dues = [
+      'Digital Assignment due date: ' + fmt(plusDays(8)) + ' — upload PDF',
+      'Digital Assignment last date: ' + fmt(plusDays(1)) + ' — submit by 11:30 PM',
+      'Semester calendar begins 01-Aug-2026. Digital Assignment due date: ' + fmt(plusDays(21)),
+      'DA submission closing date: ' + fmt(plusDays(4)),
+      'No assignments scheduled this semester.'
+    ];
+    document.querySelectorAll('a.dash').forEach(function (a, i) {
+      a.href = page('<p>' + dues[i] + '</p>');
+    });
+
+    document.querySelectorAll('a.mat').forEach(function (a, i) {
+      var blob = new Blob(['VITOOL demo material ' + (i + 1) + ' — not a real VTOP file.'], { type: 'text/plain' });
+      a.href = URL.createObjectURL(blob);
+    });
+    var plan = document.getElementById('courseplan');
+    plan.href = URL.createObjectURL(new Blob(['VITOOL demo course plan.'], { type: 'text/plain' }));
+
+    // synthetic VTOP-like captcha: speckle noise + bold serif + strike line
+    function drawCaptcha() {
+      var c = document.createElement('canvas');
+      c.width = 340; c.height = 104;
+      var x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      var word = '';
+      for (var i = 0; i < 6; i++) word += chars[Math.floor(Math.random() * chars.length)];
+      x.font = '700 56px Georgia, "Times New Roman", serif';
+      x.textBaseline = 'middle';
+      x.fillStyle = '#111';
+      x.fillText(word.split('').join(' '), 18, 54);
+      x.fillStyle = 'rgba(0,0,0,0.85)';
+      for (var n = 0; n < 900; n++) {
+        x.fillRect(Math.random() * c.width, Math.random() * c.height, 2, 2);
+      }
+      x.strokeStyle = 'rgba(0,0,0,0.8)'; x.lineWidth = 3;
+      x.beginPath(); x.moveTo(0, 30 + Math.random() * 20); x.lineTo(c.width, 40 + Math.random() * 25); x.stroke();
+      x.beginPath(); x.moveTo(0, 70); x.lineTo(c.width, 55); x.stroke();
+      document.getElementById('demoCaptchaImg').src = c.toDataURL('image/png');
+      document.getElementById('captchaInput').value = '';
+      document.getElementById('captchaInput').title = '';
+    }
+    drawCaptcha();
+    document.getElementById('demoCaptchaRefresh').addEventListener('click', drawCaptcha);
+  })();
+</script>
+
+<script src="../extension/lib/logic.js"></script>
+<script src="../extension/lib/dom.js"></script>
+<script src="../extension/lib/calendar.js"></script>
+<script src="../extension/content/navbar.js"></script>
+<script src="../extension/content/attendance.js"></script>
+<script src="../extension/content/marks.js"></script>
+<script src="../extension/content/courses.js"></script>
+<script src="../extension/content/exam.js"></script>
+<script src="../extension/content/captcha.js"></script>
+<script src="../extension/content/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "vitool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VITOOL — ViBoot alternative for Mac: VTOP enhancer for Chrome/Edge/Brave/Arc and Safari on macOS.",
+  "scripts": {
+    "test": "node --test tests/",
+    "package": "bash scripts/package.sh",
+    "icons": "python3 scripts/make_icons.py"
+  }
+}

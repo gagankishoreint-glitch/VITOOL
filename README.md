@@ -1,2 +1,148 @@
-# VITOOL
-VIBOOT ALTERNATIVE FOR MAC
+# VITOOL — ViBoot alternative for Mac 🍎
+
+**Enhance your VTOP in one click — now on macOS.**
+
+ViBoot is a great Chrome extension for VIT's VTOP portal, but it has never
+been available for **Safari on a MacBook**, and like everything built for
+IT the hard way it assumes you're on Chrome. VITOOL rebuilds the same
+quality-of-life features from scratch as one shared codebase that runs in:
+
+- **Chrome, Edge, Brave & Arc on macOS** — load it unpacked, no store needed
+- **Safari on macOS** — converted with Apple's own
+  `safari-web-extension-converter` into a native app (see [safari/](safari/))
+- **Firefox / Zen on macOS** — same code, Gecko manifest variant
+
+VTOP itself is just a website, so everything below works identically on
+macOS regardless of browser. **No servers, no tracking, no account** —
+every request goes to VTOP itself, from your Mac.
+
+## Features (matching ViBoot's)
+
+| ViBoot feature | VITOOL |
+| --- | --- |
+| Navbar shortcuts on the home screen | Marks View · Attendance · Course Page · DA Upload · Time Table · Calendar injected into VTOP's blue header |
+| Attendance calculator (min. 75%) | “75% Alert” column: *“Only 4 labs can be skipped — be cautious”* or *“10 class(es) should be attended”*, colour-coded |
+| Marks you need to pass | Per-component totals + *“You need only 40 marks out of 100 in FAT to pass theory component”* (and the lab “minimum marks required” banner) |
+| Don't forget assignments | **Upcoming Dues** column with dates + days-left countdown, sortable; one-click **.ics** export for Apple Calendar / Google Calendar import, plus per-course Google Calendar links |
+| Exam timetable sync | **Sync exam timetable (.ics)** button + per-exam “Add to Google Calendar” links (date, time, venue) |
+| Course-page downloads | **Download ALL Materials / Download Selected / Download Course Plan** with clean filenames (`Loops - Reference Material I.pdf`); duplicates numbered instead of skipped |
+| Captcha auto-fill | *Experimental* on-device reader (median-filter → de-strike → template match). Fills the box, **never** presses Sign in; toggleable in the popup |
+
+Two deliberate improvements over the original, learned the hard way by its
+users:
+
+- **Marks page no longer breaks.** VTOP now watches its marks container
+  for tampering and hides marks when an extension edits it (that's what
+  kills ViBoot's marks page today). VITOOL enhances a *clone* and hides
+  the original with CSS only — VTOP's own DOM is never touched.
+- **Calendar without someone else's OAuth.** ViBoot's Google sync is
+  bound to its own extension ID. VITOOL generates standard `.ics` files
+  (double-click → Apple Calendar; import into Google Calendar anywhere)
+  and per-event Google links that need no sign-in at all.
+
+## Install on your MacBook
+
+### Chrome · Edge · Brave · Arc on Mac (no Xcode needed)
+
+1. Download this repo (green **Code** button → *Download ZIP*) and unzip it.
+2. (Optional, pre-built zip) run `bash scripts/package.sh` → use
+   `dist/vitool-chrome.zip`, or just use the `extension/` folder directly.
+3. Open `chrome://extensions` (in Arc: `arc://extensions`; Brave:
+   `brave://extensions`; Edge: `edge://extensions`).
+4. Turn on **Developer mode** (top-right).
+5. **Load unpacked** → select the `extension/` folder.
+6. Pin VITOOL in the toolbar, open <https://vtop.vit.ac.in> and sign in.
+
+### Safari on Mac (the one ViBoot can't do)
+
+Safari needs a native wrapper — Apple provides the converter, we provide
+the script:
+
+```bash
+bash safari/build-safari.sh   # after installing Xcode from the App Store
+```
+
+Then open the generated Xcode project, pick your (free) Apple ID team,
+press ▶ Run, and tick **VITOOL** under Safari → Settings → Extensions.
+Full step-by-step: **[safari/README.md](safari/README.md)**.
+
+### Firefox / Zen on Mac
+
+`bash scripts/package.sh` → unzip `dist/vitool-firefox.zip` →
+`about:debugging` → *This Firefox* → *Load Temporary Add-on…* → pick its
+`manifest.json`. (Signed `.xpi` builds can come later.)
+
+## Try it without VTOP
+
+Open [`demo/index.html`](demo/) in any browser (or serve the repo:
+`python3 -m http.server 8000`). It recreates VTOP-shaped attendance,
+marks, course-list and materials tables with sample data and runs the
+real content scripts on them — including a synthetic captcha you can
+watch the reader attempt. Great for checking everything works before
+trusting it with your real portal.
+
+## Privacy
+
+- Permissions: `storage` (your feature toggles, local only), `downloads`
+  (renamed material saves), and host access to `vtop.vit.ac.in` /
+  `vtopcc.vit.ac.in` **only**.
+- No analytics, no remote servers, no credential handling. The captcha
+  reader runs entirely on-device; your password is never read.
+- Due-date reading fetches your own course pages from VTOP, same-origin,
+  exactly like ViBoot did.
+
+## Development
+
+```bash
+npm test              # calculator logic pinned to ViBoot's screenshot numbers
+bash scripts/package.sh   # validate + build dist/vitool-{chrome,firefox}.zip
+python3 scripts/make_icons.py
+```
+
+Layout:
+
+```
+extension/              the whole extension (single source of truth)
+  manifest.json         MV3 — Chrome/Edge/Brave/Arc + Safari-converted
+  lib/logic.js          pure calculators (attendance, marks, dates, filenames)
+  lib/dom.js            DOM helpers shared by features
+  lib/calendar.js       .ics generation + Google Calendar template links
+  content/              navbar · attendance · marks · courses · exam · captcha
+  background.js         renamed-file downloads
+  popup/                macOS-style feature toggles
+safari/                 Xcode-converter script + Safari setup guide
+scripts/                packaging + icon rendering
+tests/                  Node unit tests for lib/logic.js
+demo/                   mock-VTOP preview page
+```
+
+The passing rules are documented in `lib/logic.js` (75% attendance with
+labs counting as 2-hour sessions; theory component = 50 overall weightage
+points + at least 40% of FAT weightage). If VIT changes them, change the
+constants there — the tests show the expected behaviour.
+
+## Honest limitations
+
+- VTOP changes its pages without asking; if a feature stops recognising a
+  table, it **fails silent** (no injected junk) rather than breaking the
+  portal — please open an issue with a screenshot.
+- The captcha reader is best-effort template matching, not magic: heavy
+  noise can fool it. It fills the box for you to check; it never logs you
+  in. Turn it off in the popup if it misreads for you.
+- Google Calendar “sync” is export-based (.ics + template links) since
+  nobody can reuse ViBoot's OAuth identity. Apple Calendar import is one
+  double-click either way.
+
+## Disclaimer
+
+Unofficial student project. Not affiliated with, endorsed by, or
+supported by VIT (Vellore Institute of Technology), ViTrendz (ViBoot), or
+Google. VTOP is a trademark-quiet place; VITOOL just makes it nicer to
+visit. Use at your own risk — if VTOP ever objects to extensions, the
+popup's toggles (or uninstall) are one click away.
+
+## License
+
+Apache-2.0 (see [LICENSE](LICENSE)), inherited from this repository.
+VITOOL is an independent re-implementation written from scratch; no
+ViBoot code, models, or assets are included.
