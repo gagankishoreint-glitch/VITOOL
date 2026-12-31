@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VITOOL</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="" width="32" height="32">
+    <div>
+      <h1>VITOOL</h1>
+      <p>ViBoot alternative for Mac · v1.0.0</p>
+    </div>
+  </header>
+
+  <p class="hint">Enhancements for VTOP appear automatically on
+    <code>vtop.vit.ac.in</code>. Toggles apply on the next page change.</p>
+
+  <ul class="features" id="features">
+    <li><label><input type="checkbox" data-key="navbar"><span>Quick-nav bar<small>Marks View · Attendance · Course Page · DA Upload · Time Table · Calendar</small></span></label></li>
+    <li><label><input type="checkbox" data-key="attendance"><span>75% attendance alerts<small>How many classes/labs you can skip — or must attend</small></span></label></li>
+    <li><label><input type="checkbox" data-key="marks"><span>Marks totals &amp; FAT helper<small>Component totals plus marks needed in FAT</small></span></label></li>
+    <li><label><input type="checkbox" data-key="dues"><span>DA due dates + Calendar<small>Upcoming Dues column, .ics export for Apple/Google Calendar</small></span></label></li>
+    <li><label><input type="checkbox" data-key="downloads"><span>Renamed material downloads<small>Download ALL / Selected / Course Plan with clean names</small></span></label></li>
+    <li><label><input type="checkbox" data-key="examCalendar"><span>Exam timetable → Calendar<small>.ics export + “Add to Google Calendar” per exam</small></span></label></li>
+    <li><label><input type="checkbox" data-key="captcha"><span>Captcha auto-fill <em>(experimental)</small><small>Reads the login captcha; never presses Sign in</small></span></label></li>
+  </ul>
+
+  <footer>
+    <button id="open-vtop" type="button">Open VTOP ↗</button>
+    <p>No servers. Nothing leaves this Mac except requests to VTOP itself and links you click. Unofficial student project — not affiliated with VIT or ViTrendz.</p>
+  </footer>
+
+  <script src="../lib/dom.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

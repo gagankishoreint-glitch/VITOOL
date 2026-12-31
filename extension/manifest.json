@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "VITOOL — ViBoot Alternative for Mac",
+  "short_name": "VITOOL",
+  "version": "1.0.0",
+  "description": "Enhance VTOP on macOS (Chrome, Edge, Brave, Arc & Safari): quick-nav bar, 75% attendance alerts, marks/FAT totals, DA due dates with Calendar export, renamed material downloads, captcha auto-fill.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "VITOOL — VTOP enhancer for Mac"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "downloads"],
+  "host_permissions": [
+    "https://vtop.vit.ac.in/*",
+    "https://vtopcc.vit.ac.in/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://vtop.vit.ac.in/*",
+        "https://vtopcc.vit.ac.in/*"
+      ],
+      "js": [
+        "lib/logic.js",
+        "lib/dom.js",
+        "lib/calendar.js",
+        "content/navbar.js",
+        "content/attendance.js",
+        "content/marks.js",
+        "content/courses.js",
+        "content/exam.js",
+        "content/captcha.js",
+        "content/main.js"
+      ],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "103"
+}
