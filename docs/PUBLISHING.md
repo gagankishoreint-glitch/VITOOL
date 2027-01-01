@@ -26,12 +26,20 @@ cheapest first.
    approval, `install.command` / `install.sh` become unnecessary — the
    README link becomes the store URL and it's one click forever.
 
-## 2. Firefox Add-ons (AMO) — free
+## 2. Edge Add-ons & Opera Add-ons — free
+
+- **Edge:** Partner Center accepts the same Chromium zip
+  (`dist/vitool-chrome.zip`) — import it, same listing text, free.
+- **Opera:** Opera Add-ons accepts the Chromium zip too, free.
+  The same zip also loads unpacked in Brave, Arc, Vivaldi, Yandex
+  and Whale without any store listing.
+
+## 3. Firefox Add-ons (AMO) — free
 
 Upload `dist/vitool-firefox.zip` at <https://addons.mozilla.org/developers/>
 (self-distribution signing or listed review — both free).
 
-## 3. Safari App Store — $99/year, optional
+## 4. Safari App Store — $99/year, optional
 
 Safari users build locally for free (see `safari/README.md`). Listing on
 the Mac App Store needs the paid Apple Developer Program; only worth it

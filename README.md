@@ -7,10 +7,13 @@ been available for **Safari on a MacBook**, and like everything built for
 IT the hard way it assumes you're on Chrome. VITOOL rebuilds the same
 quality-of-life features from scratch as one shared codebase that runs in:
 
-- **Chrome, Edge, Brave & Arc on macOS** — load it unpacked, no store needed
+- **Chrome, Edge, Brave, Arc, Opera & Vivaldi** (and other Chromium
+  browsers: Yandex, Whale, Samsung Internet) — load it unpacked, no store needed
+- **Firefox 142+ / Zen** — same code, Gecko manifest variant
 - **Safari on macOS** — converted with Apple's own
   `safari-web-extension-converter` into a native app (see [safari/](safari/))
-- **Firefox / Zen on macOS** — same code, Gecko manifest variant
+- **Orion** — Chrome build, best effort (see matrix below)
+
 
 VTOP itself is just a website, so everything below works identically on
 macOS regardless of browser. **No servers, no tracking, no account** —
@@ -99,15 +102,35 @@ users:
 
 ## Install on your MacBook
 
-### Chrome · Edge · Brave · Arc on Mac (no Xcode needed)
+### Browser support matrix
+
+One codebase, a manifest variant per browser family (built by
+`scripts/package.sh`) — VTOP is a website, so every feature works
+identically everywhere:
+
+| Browser | Build | How |
+| --- | --- | --- |
+| **Chrome** | `vitool-chrome.zip` | `chrome://extensions` → Developer mode → Load unpacked |
+| **Edge** | `vitool-chrome.zip` | `edge://extensions` → Developer mode → Load unpacked |
+| **Brave** | `vitool-chrome.zip` | `brave://extensions` → Developer mode → Load unpacked |
+| **Arc** | `vitool-chrome.zip` | `arc://extensions` → Developer mode → Load unpacked |
+| **Opera** | `vitool-chrome.zip` | `opera://extensions` → Developer mode → Load unpacked |
+| **Vivaldi** | `vitool-chrome.zip` | `vivaldi://extensions` → Developer mode → Load unpacked |
+| **Yandex / Whale / Samsung Internet** | `vitool-chrome.zip` | their extensions page → Developer mode → Load unpacked |
+| **Firefox 142+ / Zen** | `vitool-firefox.zip` | `about:debugging` → Load Temporary Add-on… → `manifest.json` |
+| **Safari (macOS)** | Xcode converter | `bash safari/build-safari.sh` — see below |
+| **Orion** | `vitool-chrome.zip` (best effort) | Orion's Chrome-extension compatibility; downloads fall back to plain saves where Orion limits the API |
+
+### Chromium browsers — Chrome · Edge · Brave · Arc · Opera · Vivaldi (no Xcode)
 
 1. Download this repo (green **Code** button → *Download ZIP*) and unzip it.
 2. (Optional, pre-built zip) run `bash scripts/package.sh` → use
    `dist/vitool-chrome.zip`, or just use the `extension/` folder directly.
-3. Open `chrome://extensions` (in Arc: `arc://extensions`; Brave:
-   `brave://extensions`; Edge: `edge://extensions`).
+   Or double-click **`install.command`** — it copies VITOOL to
+   `~/Applications/VITOOL-extension` and opens the right extensions page.
+3. Open your browser's extensions page (table above).
 4. Turn on **Developer mode** (top-right).
-5. **Load unpacked** → select the `extension/` folder.
+5. **Load unpacked** → select the folder.
 6. Pin VITOOL in the toolbar, open <https://vtop.vit.ac.in> and sign in.
 
 ### Safari on Mac (the one ViBoot can't do)
@@ -125,6 +148,9 @@ Full step-by-step: **[safari/README.md](safari/README.md)**.
 
 ### Firefox / Zen on Mac
 
+Needs Firefox **142+** (or a Zen build based on it — the Firefox variant
+uses a background page instead of a service worker, plus the Gecko id
+and AMO's data-collection declaration).
 `bash scripts/package.sh` → unzip `dist/vitool-firefox.zip` →
 `about:debugging` → *This Firefox* → *Load Temporary Add-on…* → pick its
 `manifest.json`. (Signed `.xpi` builds can come later.)
