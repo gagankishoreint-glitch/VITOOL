@@ -1,7 +1,3 @@
-Sure — no commit, no push, no file edits. Let me base it on the current README so everything stays accurate, then I'll paste the full copy-ready version here:
-
-Here you go — nothing edited, committed or pushed. Just copy everything inside the block and paste it as your `README.md`:
-
 # 🍎 VITOOL — ViBoot Alternative for Mac
 
 ![Version](https://img.shields.io/badge/version-1.2.1-blue)
