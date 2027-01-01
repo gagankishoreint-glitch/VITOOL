@@ -50,8 +50,8 @@
     var cMax = V.colIndex(idx, ['max. mark', 'max mark', 'maximum mark', 'max. marks']);
     var cPct = V.colIndex(idx, ['weightage %', 'weightage']);
     var cStatus = V.colIndex(idx, ['status']);
-    var cScored = V.colIndex(idx, ['scored mark', 'scored marks', 'mark scored']);
-    var cWMark = V.colIndex(idx, ['weightage mark', 'weightage scored', 'weighted mark']);
+    var cScored = V.colIndex(idx, ['scored mark', 'scored marks', 'mark scored', 'secured mark', 'obtained mark', 'mark obtained', 'scored']);
+    var cWMark = V.colIndex(idx, ['weightage mark', 'weightage scored', 'weighted mark', 'weighted scored']);
     var cLost = V.colIndex(idx, ['lost weightage', 'lost']);
     var rows = [];
     var trs = [];

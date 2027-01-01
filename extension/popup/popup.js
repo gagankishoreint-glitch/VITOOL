@@ -10,6 +10,8 @@
     dues: true,
     downloads: true,
     examCalendar: true,
+    academicCalendar: true,
+    debug: false,
     captcha: true,
     captchaMinConfidence: 0.30
   };

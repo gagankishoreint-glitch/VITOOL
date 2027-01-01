@@ -15,12 +15,12 @@
   var V = global.VITOOL || (global.VITOOL = {});
 
   var LINKS = [
-    { label: 'Marks View', match: ['marks view', 'marks'] },
+    { label: 'Marks View', match: ['marks view', 'mark view', 'marks'] },
     { label: 'Attendance', match: ['attendance'] },
-    { label: 'Course Page', match: ['course page', 'coursepage'] },
-    { label: 'DA Upload', match: ['da upload'] },
+    { label: 'Course Page', match: ['course page', 'coursepage', 'my courses', 'courses'] },
+    { label: 'DA Upload', match: ['da upload', 'digital assignment', 'da-upload', 'assignments'] },
     { label: 'Time Table', match: ['time table', 'timetable', 'time-table'] },
-    { label: 'Calendar', match: ['calendar'] }
+    { label: 'Calendar', match: ['academic calendar', 'calendar'] }
   ];
 
   function menuCandidates() {
@@ -82,11 +82,9 @@
       window.location.href = a ? a.href : item.href;
       return;
     }
-    var clickable = (item.tagName === 'A' || item.onclick) ? item :
-      (item.querySelector && (item.querySelector('[onclick]') || item.querySelector('a'))) || item;
-    clickable.click();
-    // some menus only react to mousedown (jQuery-era handlers)
-    if (item !== clickable) item.click();
+    // New VTOP menus are Angular/jQuery clickables: fire the full
+    // mousedown/mouseup/click sequence on the nearest clickable ancestor.
+    if (!V.clickDeep(item)) item.click();
   }
 
   function headerHost() {

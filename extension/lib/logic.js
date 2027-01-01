@@ -196,6 +196,9 @@
       return safeDate(y, +m[2] - 1, +m[1]);
     }
 
+    m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);                       // dd.mm.yyyy (new VTOP calendar)
+    if (m) return safeDate(+m[3], +m[2] - 1, +m[1]);
+
     m = s.match(/^(\d{1,2})[-\s]([A-Za-z]{3,9})[-\s,\/](\d{4})/);        // 03-Nov-2022
     if (m) {
       var mon = MONTHS[m[2].toLowerCase().slice(0, 3)];
@@ -243,7 +246,7 @@
   function extractDueDates(text) {
     var s = String(text || '');
     var found = [];
-    var re = /(\d{1,2}[-\/][A-Za-z]{3,9}[-\/]\d{4}|\d{1,2}-\d{1,2}-\d{4}|\d{4}-\d{1,2}-\d{1,2}|[A-Za-z]{3,9}\s\d{1,2},?\s\d{4})/g;
+    var re = /(\d{1,2}[-\/][A-Za-z]{3,9}[-\/]\d{4}|\d{1,2}-\d{1,2}-\d{4}|\d{1,2}\.\d{1,2}\.\d{4}|\d{4}-\d{1,2}-\d{1,2}|[A-Za-z]{3,9}\s\d{1,2},?\s\d{4})/g;
     var m;
     while ((m = re.exec(s)) !== null) {
       // keyword must appear in the same sentence/clause before the date
@@ -257,6 +260,33 @@
     var near = found.filter(function (f) { return f.nearDue; });
     var pool = near.length ? near : found;
     return pool.map(function (f) { return f.date; });
+  }
+
+  /* Date ranges as written on VTOP's academic calendar, e.g.
+   * "05.10.2026 & 06.10.2026", "02.12.2026 to 04.12.2026",
+   * "20.12.2026 - 03.01.2027". Returns [{start, end}] (end == start for
+   * single days). Pairs consecutive dates joined by to/&/-/–/and. */
+  function extractDateRanges(text) {
+    var s = String(text || '');
+    var re = /(\d{1,2}[-\/][A-Za-z]{3,9}[-\/]\d{4}|\d{1,2}-\d{1,2}-\d{4}|\d{1,2}\.\d{1,2}\.\d{4}|\d{4}-\d{1,2}-\d{1,2}|[A-Za-z]{3,9}\s\d{1,2},?\s\d{4})/g;
+    var hits = [], m;
+    while ((m = re.exec(s)) !== null) {
+      var dt = parseDateFlexible(m[0]);
+      if (dt) hits.push({ date: dt, index: m.index, end: m.index + m[0].length });
+    }
+    var ranges = [];
+    for (var i = 0; i < hits.length; i++) {
+      var start = hits[i].date, end = start;
+      if (i + 1 < hits.length) {
+        var between = s.slice(hits[i].end, hits[i + 1].index).toLowerCase();
+        if (/^\s*(to|&|-|–|—|,|and)\b/.test(between) || /^\s*[-–—&]\s*$/.test(between)) {
+          end = hits[i + 1].date;
+          i++;
+        }
+      }
+      ranges.push({ start: start, end: end });
+    }
+    return ranges;
   }
 
   /* ------------------------------------------------------------------ *
@@ -293,6 +323,7 @@
     formatDate: formatDate,
     findUpcomingDue: findUpcomingDue,
     extractDueDates: extractDueDates,
+    extractDateRanges: extractDateRanges,
     sanitizeFilename: sanitizeFilename,
     materialFilename: materialFilename,
     fmt: fmt,

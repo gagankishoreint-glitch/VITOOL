@@ -38,6 +38,8 @@
       safe('courses', function () { mods.courses && mods.courses.run(settings); });
     }
     if (settings.examCalendar) safe('exam', function () { mods.exam && mods.exam.run(); });
+    if (settings.academicCalendar !== false) safe('academicCalendar', function () { mods.academicCalendar && mods.academicCalendar.run(); });
+    safe('debug', function () { mods.debug && mods.debug.run(settings); });
     if (settings.captcha) safe('captcha', function () { mods.captcha && mods.captcha.run(settings); });
     if (reason === 'settings') {
       // a feature was just turned off: strip whatever it injected earlier

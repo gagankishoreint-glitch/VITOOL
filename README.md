@@ -16,6 +16,31 @@ VTOP itself is just a website, so everything below works identically on
 macOS regardless of browser. **No servers, no tracking, no account** —
 every request goes to VTOP itself, from your Mac.
 
+## What's new in 1.1.0 — fixed for the new VTOP UI
+
+VTOP's 2026 redesign changed its tables, so 1.1.0 re-audits every feature
+against the new layout:
+
+- **Attendance**: recognises the new table (`Course Detail`, `Attended
+  Classes/Days`, `Debar Status`) — course type is now read from inside
+  the Course Detail text ("…- Theory Only"), and a VTOP debar flag is
+  surfaced in the alert cell.
+- **DA dues**: dashboard icons are no longer plain links — URLs are
+  resolved from anchors, icon buttons, `data-*` attributes and
+  `onclick` handlers; if a course page is an SPA shell, it's rendered
+  in a hidden same-origin iframe and read from there.
+- **Academic Calendar** (new): the semester calendar (`dd.mm.yyyy`
+  dates and ranges like `24.01.2027 to 31.01.2027`) gets per-event
+  Google Calendar links, a whole-semester .ics sync, and the **next
+  upcoming event highlighted** with a countdown chip.
+- **Navbar**: wider label matching (DA Upload also answers to
+  "Digital Assignment" / "Assignments") and full mouse-event clicks
+  for Angular-era menus.
+- **Diagnostics panel** (new, off by default): popup → enable
+  "Diagnostics panel" to see exactly which tables VITOOL detects on
+  the current page. If a feature ever misses again after a VTOP
+  update, screenshot that panel and open an issue with it.
+
 ## Features (matching ViBoot's)
 
 | ViBoot feature | VITOOL |
@@ -120,6 +145,20 @@ The passing rules are documented in `lib/logic.js` (75% attendance with
 labs counting as 2-hour sessions; theory component = 50 overall weightage
 points + at least 40% of FAT weightage). If VIT changes them, change the
 constants there — the tests show the expected behaviour.
+
+## Troubleshooting
+
+- **A feature doesn't appear on some page**: click the VITOOL toolbar
+  icon → enable **Diagnostics panel** → if it says e.g.
+  `attendance table: —`, VTOP changed that table again; screenshot the
+  panel (it lists every table's headers) and open an issue.
+- **"Nothing Left" on every DA row**: the course pages might be
+  SPA-rendered behind a login wall — open one course page manually to
+  confirm you're signed in, then reload the list.
+- **Downloads prompt**: Safari/Chrome ask once per site before allowing
+  batch downloads — click **Allow**.
+- **After updating VITOOL**: reload the VTOP tab (extensions don't
+  re-inject into already-open pages).
 
 ## Honest limitations
 

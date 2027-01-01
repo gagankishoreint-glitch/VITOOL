@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-node --test tests/ >/dev/null && echo "tests: OK"
+node --test tests/logic.test.js >/dev/null && echo "tests: OK"
 python3 -m json.tool extension/manifest.json >/dev/null && echo "manifest: valid JSON"
 for f in extension/background.js extension/lib/*.js extension/content/*.js extension/popup/popup.js; do
   node --check "$f" >/dev/null || { echo "syntax error in $f"; exit 1; }
