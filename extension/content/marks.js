@@ -18,6 +18,7 @@
   var V = global.VITOOL || (global.VITOOL = {});
 
   var observed = new WeakMap(); // container -> {hash, observer}
+  var summarized = new WeakSet(); // original tables already given a fallback strip
 
   function isMarksTable(table) {
     var idx = V.headerIndex(table);
@@ -203,6 +204,7 @@
     }
     list.forEach(ensure);
     document.documentElement.classList.add('vitool-marks-active');
+    fallbackSummaries();
   }
 
   V.modules = V.modules || {};

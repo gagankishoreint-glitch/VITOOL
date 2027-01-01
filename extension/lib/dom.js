@@ -18,6 +18,8 @@
     downloads: true,
     examCalendar: true,
     academicCalendar: true,
+    hideCgpa: true,
+    homeDues: true,
     debug: false,
     captcha: true,
     captchaMinConfidence: 0.30

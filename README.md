@@ -16,6 +16,36 @@ VTOP itself is just a website, so everything below works identically on
 macOS regardless of browser. **No servers, no tracking, no account** —
 every request goes to VTOP itself, from your Mac.
 
+## ⚡ Fastest install (Mac)
+
+1. Download [`vitool-chrome.zip` from the latest release](https://github.com/gagankishoreint-glitch/VITOOL/releases/latest)
+   and unzip it.
+2. **Double-click `install.command`** inside the unzipped folder — it
+   copies VITOOL to `~/Applications/VITOOL-extension` and opens your
+   browser's extensions page. (Or one line in Terminal:
+   `curl -fsSL https://raw.githubusercontent.com/gagankishoreint-glitch/VITOOL/main/install.sh | bash`)
+3. Last 3 clicks (Chrome makes a human do these): **Developer mode ON →
+   Load unpacked → select `VITOOL-extension`** from `~/Applications`.
+4. Open VTOP → the VITOOL bar appears. The popup's quick-access buttons
+   then jump you straight to Marks / Attendance / DA Upload / etc.
+
+Until the Chrome Web Store listing lands (guide: [docs/PUBLISHING.md](docs/PUBLISHING.md)),
+this is the closest thing to one-click. Safari users: [safari/README.md](safari/README.md).
+
+## What's new in 1.2.0
+
+- **Hide CGPA** — blurs Current CGPA / credits on the home page
+  (hover to peek; popup toggle to turn off)
+- **Forthcoming DA countdown** on the home page — days-left chips,
+  Google Calendar links and .ics export straight from VTOP's own panel
+- **Popup quick-access buttons** — jump to Marks/Attendance/DA/Courses
+  in the current tab without hunting through VTOP menus
+- **Worst-case fallbacks everywhere**: marks summary strip if the
+  clone path ever fails, div-grid attendance fallback, richer
+  diagnostics (CGPA/home panels included)
+- **Easy deploy**: GitHub Release zips, double-click `install.command`,
+  one-line `install.sh`, and a Web Store publishing guide
+
 ## What's new in 1.1.0 — fixed for the new VTOP UI
 
 VTOP's 2026 redesign changed its tables, so 1.1.0 re-audits every feature

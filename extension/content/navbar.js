@@ -44,7 +44,8 @@
           V.norm(el.getAttribute && el.getAttribute('title')),
           V.norm(el.getAttribute && el.getAttribute('aria-label')),
           V.norm(el.getAttribute && el.getAttribute('data-title')),
-          V.norm(V.text(el))
+          V.norm(V.text(el)),
+          V.norm(el.getAttribute && (el.getAttribute('routerlink') || el.getAttribute('href'))).replace(/[-_/]/g, ' ')
         ];
         if (hay.indexOf(needle) !== -1) return el;
       }

@@ -44,6 +44,8 @@
     });
     has('exam table', function () { return mods.exam && mods.exam.findTable && mods.exam.findTable(); });
     has('academic calendar', function () { return mods.academicCalendar && mods.academicCalendar.findTable && mods.academicCalendar.findTable(); });
+    has('cgpa panel (home)', function () { return mods.home && mods.home.findCgpaPanel && mods.home.findCgpaPanel(); });
+    has('forthcoming DA (home)', function () { return mods.home && mods.home.findForthcoming && mods.home.findForthcoming(); });
     lines.push('');
     lines.push('injected: nav=' + !!V.$('.vitool-nav') +
       ' toolbars=' + V.$$('.vitool-toolbar').length +

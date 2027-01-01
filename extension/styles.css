@@ -125,6 +125,46 @@ tr.vitool-next-event td { background: rgba(34, 197, 94, 0.16) !important; }
   white-space: nowrap;
 }
 
+/* --- Hide CGPA (home page privacy blur) --- */
+.vitool-cgpa-blurred {
+  filter: blur(6px);
+  transition: filter 0.15s ease;
+  cursor: help;
+  user-select: none;
+}
+.vitool-cgpa-blurred:hover { filter: none; }
+
+/* --- Home "Forthcoming Digital Assignments" countdown chips --- */
+.vitool-due-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.vitool-chip-ok { background: #bef264; color: #1a2e05; }
+.vitool-chip-soon { background: #fde68a; color: #713f12; }
+.vitool-chip-past { background: #fecaca; color: #7f1d1d; }
+
+/* --- Marks fallback strip (worst-case, outside watched container) --- */
+.vitool-marks-fallback {
+  margin: 8px 0 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* --- Attendance div-grid fallback chip --- */
+.vitool-chip-inline {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
 /* --- Diagnostics panel (opt-in via popup) --- */
 .vitool-debug {
   position: fixed;

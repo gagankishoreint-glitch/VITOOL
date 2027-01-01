@@ -49,9 +49,55 @@
     return m2 ? m2[1] : '';
   }
 
+  /* Worst-case fallback: if VTOP ever renders attendance as divs
+     instead of a <table>, find the header leaf ("Attended Classes/Days"),
+     climb to its grid container, map columns from the header row's
+     children, and append alert chips to each row element. */
+  function findDivAttendance() {
+    var leaves = V.$$('td, th, span, div').filter(function (el) {
+      return el.children.length === 0 && /attended classes/i.test(V.text(el));
+    });
+    for (var i = 0; i < leaves.length; i++) {
+      var node = leaves[i];
+      for (var depth = 0; depth < 6 && node; depth++) {
+        var kids = Array.prototype.slice.call(node.children || []);
+        var headerIdx = kids.findIndex(function (k) { return /attended classes/i.test(V.text(k)); });
+        var totalIdx = kids.findIndex(function (k) { return /total classes/i.test(V.text(k)); });
+        if (headerIdx >= 0 && totalIdx >= 0 && kids.length >= 4) {
+          var rows = kids.filter(function (k) { return /%/.test(V.text(k)) && k.children.length >= 4; });
+          if (rows.length >= 2) {
+            return { headerRow: node, kids: kids, attendedIdx: headerIdx, totalIdx: totalIdx, rows: rows };
+          }
+        }
+        node = node.parentElement;
+      }
+    }
+    return null;
+  }
+
+  function runDivFallback() {
+    var found = findDivAttendance();
+    if (!found) return false;
+    if (found.headerRow.dataset.vitoolDivDone) return true;
+    found.headerRow.dataset.vitoolDivDone = '1';
+    var pctIdx = found.kids.findIndex(function (k) { return /percentage/i.test(V.text(k)); });
+    found.rows.forEach(function (row) {
+      var cells = Array.prototype.slice.call(row.children);
+      var attended = parseFloat(String(cells[found.attendedIdx] ? V.text(cells[found.attendedIdx]) : '').replace(/[^0-9.]/g, ''));
+      var total = parseFloat(String(cells[found.totalIdx] ? V.text(cells[found.totalIdx]) : '').replace(/[^0-9.]/g, ''));
+      if (!isFinite(attended) || !isFinite(total)) return;
+      var m = TYPE_RE.exec(V.text(row));
+      var alert = V.logic.attendanceAlert(attended, total, m ? m[1] : '');
+      var chip = V.make('span', 'vitool-alert-cell vitool-chip-inline vitool-alert-' + alert.level,
+        '75%: ' + alert.message);
+      row.appendChild(chip);
+    });
+    return true;
+  }
+
   function run() {
     var found = findAttendanceTable();
-    if (!found) return;
+    if (!found) { runDivFallback(); return; }
     var table = found.table;
     var idx = V.headerIndex(table);
     var typeCol = V.colIndex(idx, ['course type', 'type of course']);

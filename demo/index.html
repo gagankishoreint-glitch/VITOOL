@@ -40,6 +40,7 @@
 <div class="layout">
   <nav class="rail">
     <a href="#spotlight" title="Home">🏠</a>
+    <a href="#home" title="Home Panels">🎓</a>
     <a href="#marks" title="Marks View">📊</a>
     <a href="#attendance" title="Attendance">✅</a>
     <a href="#coursepage" title="Course Page">📚</a>
@@ -56,6 +57,30 @@
       clone (note: VTOP's watched marks container is hidden by CSS only, never edited), the
       Upcoming Dues column, the material-download toolbars, the exam-calendar buttons and the
       captcha reader — all on harmless sample data.</p>
+
+    <h2 id="home">Home page — Hide CGPA + Forthcoming DA</h2>
+    <p class="note">Like the real VTOP home: the CGPA values on the right get blurred by VITOOL
+      (hover one to peek), and the Forthcoming Digital Assignments panel gains countdown chips + calendar links.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+      <div style="background:#fff;padding:12px 16px;border-radius:8px;box-shadow:0 1px 3px rgba(16,42,67,.12);min-width:340px">
+        <h3 style="margin:0 0 8px;font-size:15px">CGPA and CREDIT Status</h3>
+        <table style="box-shadow:none">
+          <tr><td>Total Credits Required :</td><td>180</td></tr>
+          <tr><td>Earned Credits :</td><td>96</td></tr>
+          <tr><td>Current CGPA :</td><td>9.21</td></tr>
+          <tr><td>Non-graded Core Requirement :</td><td>-</td></tr>
+          <tr><td>Placement Eligibility</td><td>Lagging behind in credits</td></tr>
+        </table>
+      </div>
+      <div style="background:#fff;padding:12px 16px;border-radius:8px;box-shadow:0 1px 3px rgba(16,42,67,.12);flex:1;min-width:360px">
+        <h3 style="margin:0 0 8px;font-size:15px">Forthcoming Digital Assignments</h3>
+        <table style="box-shadow:none">
+          <tr><th>#</th><th>Course Name</th><th>Title</th><th>Last Date</th><th>Uploaded</th></tr>
+          <tr><td>1</td><td>Machine Learning Lab</td><td><i>Assessment - 2</i></td><td class="fdate"></td><td>Yes</td></tr>
+          <tr><td>2</td><td>Compiler Design</td><td>Digital Assignment - 1</td><td class="fdate"></td><td>No</td></tr>
+        </table>
+      </div>
+    </div>
 
     <h2 id="attendance">Attendance</h2>
     <p class="note">New-VTOP layout (Winter Semester 2026-27): course type is inside “Course Detail”, counts are
@@ -200,6 +225,13 @@
       var url = page('<p>' + dues[i] + '</p>');
       if (a.classList.contains('dashbtn')) a.dataset.href = url;
       else a.href = url;
+    });
+
+    // forthcoming DA dates (dd-mm-yyyy, relative)
+    document.querySelectorAll('.fdate').forEach(function (cell, i) {
+      var d = plusDays(i === 0 ? 3 : 1);
+      cell.textContent = String(d.getDate()).padStart(2, '0') + '-' +
+        String(d.getMonth() + 1).padStart(2, '0') + '-' + d.getFullYear();
     });
 
     // academic-calendar rows: dotted dates relative to today

@@ -39,6 +39,7 @@
     }
     if (settings.examCalendar) safe('exam', function () { mods.exam && mods.exam.run(); });
     if (settings.academicCalendar !== false) safe('academicCalendar', function () { mods.academicCalendar && mods.academicCalendar.run(); });
+    safe('home', function () { mods.home && mods.home.run(settings); });
     safe('debug', function () { mods.debug && mods.debug.run(settings); });
     if (settings.captcha) safe('captcha', function () { mods.captcha && mods.captcha.run(settings); });
     if (reason === 'settings') {
