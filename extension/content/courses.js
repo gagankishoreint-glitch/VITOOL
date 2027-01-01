@@ -41,9 +41,13 @@
       var title = V.colIndex(idx, ['course title', 'course name']);
       var dash = V.colIndex(idx, ['dashboard']);
       if (title >= 0 && dash >= 0) {
-        // must look like a list (rows carry links into course pages)
         var rows = V.bodyRows(tables[i]);
-        if (rows.length && rows.some(function (tr) { return tr.querySelector('a[href]'); })) {
+        // new VTOP dashboard cells hold icon buttons (not always anchors) —
+        // accept anchors, buttons, onclick/data-* clickables alike
+        var clickable = rows.some(function (tr) {
+          return tr.querySelector('a[href], button, [onclick], [data-href], [data-url], [routerlink], [role="button"]');
+        });
+        if (rows.length && clickable) {
           return { table: tables[i], titleCol: title, dashCol: dash };
         }
       }
@@ -51,17 +55,85 @@
     return null;
   }
 
-  function dashboardHref(row) {
+  /* URL of a row's course-dashboard page, resolved from whatever the
+     new VTOP UI puts in the Dashboard cell (anchor, icon button with
+     data-attributes or onclick, routerlink) — else any link in the row. */
+  function dashboardUrl(row, dashCol) {
+    var cells = V.rowCells(row);
+    var dashCell = (dashCol >= 0 && cells[dashCol]) ? cells[dashCol] : null;
+    if (dashCell) {
+      var probes = V.$$('a[href], button, [onclick], [data-href], [data-url], [routerlink], [role="button"], img, span, i', dashCell);
+      for (var i = 0; i < probes.length; i++) {
+        var u = V.resolveUrl(probes[i]);
+        if (u) return u;
+      }
+      var u2 = V.resolveUrl(dashCell);
+      if (u2) return u2;
+    }
     var anchors = V.$$('a[href]', row);
-    var best = null;
-    anchors.forEach(function (a) {
-      var href = a.href;
-      if (!href || /javascript:|#/.test(href)) return;
-      var hint = (V.norm(a.title) + ' ' + V.norm(a.getAttribute('class')) + ' ' + V.norm(V.text(a)) + ' ' + href).toLowerCase();
-      if (/dashboard|course|material|folder|view/.test(hint)) best = href;
-      else if (!best) best = href;
+    for (var j = 0; j < anchors.length; j++) {
+      var u3 = V.resolveUrl(anchors[j]);
+      if (u3) return u3;
+    }
+    return null;
+  }
+
+  function stripHtml(html) {
+    return String(html || '').replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ');
+  }
+
+  function looksLikeAppShell(html, text) {
+    // Angular/React SPA shells carry almost no readable text
+    if (/<(app-root|my-app|pm-root|app)[\s>]|ng-version|id=["']root["']/.test(html)) return true;
+    return text.replace(/\s+/g, ' ').trim().length < 400;
+  }
+
+  var iframeCache = new Map();
+
+  /* Fallback for SPA course pages: load the dashboard URL in a hidden
+     same-origin iframe, wait for the app to render, and read its text.
+     Resolves '' on any failure (cross-origin, timeout). */
+  function scrapeViaIframe(url) {
+    if (iframeCache.has(url)) return iframeCache.get(url);
+    var p = new Promise(function (resolve) {
+      var iframe = document.createElement('iframe');
+      iframe.style.cssText = 'position:fixed;left:-12000px;top:0;width:1200px;height:850px;visibility:hidden';
+      iframe.setAttribute('aria-hidden', 'true');
+      var done = false;
+      function finish(text) {
+        if (done) return;
+        done = true;
+        try { iframe.remove(); } catch (e) {}
+        resolve(text || '');
+      }
+      var timer = setTimeout(function () { finish(readText()); }, 9000);
+      function readText() {
+        try {
+          var doc = iframe.contentDocument;
+          return doc && doc.body ? (doc.body.innerText || doc.body.textContent || '') : '';
+        } catch (e) { return ''; }
+      }
+      iframe.onload = function () {
+        var tries = 0;
+        (function poll() {
+          var text = readText();
+          tries++;
+          if ((text && text.length > 250 && /due|assignment|material|course/i.test(text)) || tries >= 18) {
+            clearTimeout(timer);
+            finish(text);
+          } else {
+            setTimeout(poll, 350);
+          }
+        })();
+      };
+      iframe.onerror = function () { clearTimeout(timer); finish(''); };
+      document.body.appendChild(iframe);
+      iframe.src = url;
     });
-    return best;
+    iframeCache.set(url, p);
+    return p;
   }
 
   function dueEvent(title, date, type) {
@@ -155,30 +227,57 @@
         th.addEventListener('click', function () { sortByDue(table, doneCol); });
       }
     }
+    // IMPORTANT: inserting our column shifts every column after it —
+    // recompute indices before reading cells (dashboard was read stale
+    // and pointed at the Faculty cell; icon-button rows broke).
+    idx = V.headerIndex(table);
+    typeCol = V.colIndex(idx, ['course type', 'type']);
+    found.dashCol = V.colIndex(idx, ['dashboard']);
 
     table._vitoolDueEvents = table._vitoolDueEvents || [];
+    if (!table._vitoolEventsByHref) table._vitoolEventsByHref = {};
+
+    // Process rows one-by-one through a per-table queue: fetch the course
+    // page; if it is just an SPA shell, render it in a hidden iframe and
+    // read the due dates from there. Sequential = gentle on VTOP.
+    if (!table._vitoolDueQueue) table._vitoolDueQueue = Promise.resolve();
     V.bodyRows(table).forEach(function (tr) {
       var cells = V.rowCells(tr);
       var cell = cells[doneCol];
       if (!cell || cell.dataset.vitoolStarted) return;
-      var href = dashboardHref(tr);
-      if (!href) return;
       cell.dataset.vitoolStarted = '1';
+      var title = (V.cellText(tr, V.colIndex(idx, ['course title', 'course name'])) || 'Course').trim();
+      var type = typeCol >= 0 ? V.cellText(tr, typeCol).trim() : '';
+      var url = dashboardUrl(tr, found.dashCol);
+
+      if (!url) {
+        cell.classList.add('vitool-due-none');
+        cell.textContent = 'Open course page to read due date';
+        cell.dataset.ts = String(Number.MAX_SAFE_INTEGER);
+        return;
+      }
       cell.textContent = 'Reading…';
-      var title = V.cellText(tr, V.colIndex(idx, ['course title', 'course name'])) || 'Course';
-      var type = typeCol >= 0 ? V.cellText(tr, typeCol) : '';
-      if (!table._vitoolEventsByHref) table._vitoolEventsByHref = {};
-      fetchText(href).then(function (html) {
-        var text = html.replace(/<script[\s\S]*?<\/script>/gi, ' ')
-                       .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-                       .replace(/<[^>]+>/g, ' ');
-        var dates = V.logic.extractDueDates(text);
-        var due = V.logic.findUpcomingDue(dates, new Date());
-        renderDueCell(cell, title.trim(), type.trim(), due);
-        if (due && !table._vitoolEventsByHref[href]) {
-          table._vitoolEventsByHref[href] = 1;
-          table._vitoolDueEvents.push(dueEvent(title.trim(), due, type.trim()));
-        }
+      var href = url;
+      table._vitoolDueQueue = table._vitoolDueQueue.then(function () {
+        return fetchText(href).then(function (html) {
+          var text = stripHtml(html);
+          var dates = V.logic.extractDueDates(text);
+          if (!dates.length && looksLikeAppShell(html, text)) {
+            return scrapeViaIframe(href).then(function (rendered) {
+              return V.logic.extractDueDates(rendered);
+            });
+          }
+          return dates;
+        }).then(function (dates) {
+          var due = V.logic.findUpcomingDue(dates, new Date());
+          if (cell.isConnected) renderDueCell(cell, title, type, due);
+          if (due && !table._vitoolEventsByHref[href]) {
+            table._vitoolEventsByHref[href] = 1;
+            table._vitoolDueEvents.push(dueEvent(title, due, type));
+          }
+        }).catch(function () {
+          if (cell.isConnected) renderDueCell(cell, title, type, null);
+        });
       });
     });
   }
@@ -189,13 +288,15 @@
 
   var FILE_RE = /\.(pdf|pptx?|docx?|xlsx?|zip|rar|txt|mp4|html?)([?#]|$)/i;
 
-  function isMaterialAnchor(a) {
-    if (!a.href || /javascript:|^#$/.test(a.href)) return false;
-    var txt = V.norm(V.text(a));
-    if (/course plan/i.test(txt) || /course plan/i.test(a.href)) return 'plan';
-    if (FILE_RE.test(a.href)) return 'file';
-    if (/reference material|material|download|lecture|notes/i.test(txt) ||
-        /material|download|lecture|notes|content/i.test(a.href)) return 'file';
+  function isMaterialEl(el, url) {
+    if (!url || /^javascript:/i.test(url)) return null;
+    var txt = V.norm(V.text(el)) + ' ' +
+      V.norm(el.getAttribute && (el.getAttribute('title') || el.getAttribute('aria-label'))) + ' ' +
+      V.norm(el.getAttribute && el.getAttribute('data-label'));
+    if (/course plan/i.test(txt) || /course.?plan/i.test(url)) return 'plan';
+    if (FILE_RE.test(url)) return 'file';
+    if (/reference material|material|download|lecture|notes|slides|syllabus/i.test(txt) ||
+        /material|download|lecture|notes|content|viewfile|filedownload/i.test(url)) return 'file';
     return null;
   }
 
@@ -216,19 +317,29 @@
   function collectMaterials(scope) {
     var files = [], plan = null;
     var seen = new Set();
-    V.$$('a[href]', scope || document).forEach(function (a) {
-      if (a.closest('.vitool-toolbar') || a.closest('.vitool-nav')) return;
-      var kind = isMaterialAnchor(a);
-      if (!kind || seen.has(a.href)) return;
-      seen.add(a.href);
-      var tr = a.closest('tr');
-      var label = V.text(a).replace(/\s+/g, ' ').trim() || 'Material';
-      if (/download/i.test(label)) label = 'Material';
+    var root = scope || document;
+    var candidates = V.$$((root === document ? '' : '') +
+      'a[href], [data-href], [data-url], [data-link], button, [onclick], [title]', root);
+    // de-duplicate nested matches, keeping the deepest element
+    // (icon inside anchor inside button…)
+    var kept = candidates.filter(function (el) {
+      if (el.closest && (el.closest('.vitool-toolbar') || el.closest('.vitool-nav'))) return false;
+      return !candidates.some(function (other) { return other !== el && el.contains(other); });
+    });
+    kept.forEach(function (el) {
+      var url = V.resolveUrl(el);
+      var kind = isMaterialEl(el, url);
+      if (!kind || seen.has(url)) return;
+      seen.add(url);
+      var tr = el.closest('tr');
+      var label = (V.norm(el.getAttribute && (el.getAttribute('title') || el.getAttribute('aria-label'))) ||
+                   V.text(el).replace(/\s+/g, ' ').trim() || 'Material');
+      if (/download/i.test(label) || label.length > 60) label = 'Material';
       var item = {
-        url: a.href, label: label,
-        topic: tr ? topicForRow(tr, a) : '',
+        url: url, label: label,
+        topic: tr ? topicForRow(tr, el) : '',
         checked: tr ? (tr.querySelector('input[type="checkbox"]:checked') !== null) : false,
-        el: a
+        el: el
       };
       if (kind === 'plan') plan = item; else files.push(item);
     });
@@ -321,5 +432,5 @@
   }
 
   V.modules = V.modules || {};
-  V.modules.courses = { run: run };
+  V.modules.courses = { run: run, findTable: findCourseListTable };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -17,7 +17,13 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-EXT="$ROOT/extension"
+# Prefer the packaged Safari copy (Chrome-only manifest keys stripped by
+# scripts/package.sh); fall back to the raw extension/ folder.
+if [ -f "$ROOT/dist/safari-extension/manifest.json" ]; then
+  EXT="$ROOT/dist/safari-extension"
+else
+  EXT="$ROOT/extension"
+fi
 OUT="$ROOT/safari/VITOOL-Safari"
 
 echo "==> Checking for Xcode…"

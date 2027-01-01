@@ -17,6 +17,10 @@
     dues: true,
     downloads: true,
     examCalendar: true,
+    academicCalendar: true,
+    hideCgpa: true,
+    homeDues: true,
+    debug: false,
     captcha: true,
     captchaMinConfidence: 0.30
   };
@@ -190,6 +194,64 @@
         setTimeout(function () { a.remove(); }, 1000);
         finish(true);
       } catch (e2) { finish(false); }
+    }
+  };
+
+  /* Resolve a navigable/downloadable URL from any clickable element —
+     the new VTOP UI uses icon buttons, data-* attributes and inline
+     onclick handlers instead of plain <a href>. Returns an absolute URL
+     or null. */
+  V.resolveUrl = function (el) {
+    if (!el || !el.nodeType) return null;
+    try {
+      var a = el.closest ? el.closest('a[href]') : (el.tagName === 'A' ? el : null);
+      if (a && a.href && !/^(javascript:|#)/i.test(a.getAttribute('href') || '') && a.href.indexOf('#') !== 0) {
+        return a.href;
+      }
+    } catch (e) { /* ignore */ }
+    var attrs = ['data-href', 'data-url', 'data-link', 'data-route', 'data-download-url'];
+    var node = el;
+    for (var depth = 0; depth < 3 && node; depth++) {
+      for (var i = 0; i < attrs.length; i++) {
+        var v = node.getAttribute && node.getAttribute(attrs[i]);
+        if (v) { try { return new URL(v, document.baseURI).href; } catch (e) { return v; } }
+      }
+      var oc = node.getAttribute && node.getAttribute('onclick');
+      if (oc) {
+        var quoted = oc.match(/'([^']+)'|"([^"]+)"/g) || [];
+        for (var q = 0; q < quoted.length; q++) {
+          var cand = quoted[q].slice(1, -1);
+          if (/^https?:\/\//.test(cand) || cand.charAt(0) === '/' ||
+              /\.(html?|jsp|do|action|php)([?#]|$)/.test(cand) || cand.indexOf('?') !== -1) {
+            try { return new URL(cand, document.baseURI).href; } catch (e) { return cand; }
+          }
+        }
+      }
+      node = node.parentElement;
+    }
+    var rl = el.getAttribute && el.getAttribute('routerlink');
+    if (rl) { try { return new URL(rl, document.baseURI).href; } catch (e) { return null; } }
+    return null;
+  };
+
+  /* Click an element the way a user would: find the nearest clickable
+     ancestor and fire the full mousedown/mouseup/click sequence, which
+     jQuery-era and Angular-era menus both listen for. */
+  V.clickDeep = function (el) {
+    if (!el) return false;
+    var target = el;
+    if (el.closest) {
+      target = el.closest('a, button, [routerlink], [onclick], [role="button"], li, [tabindex]') || el;
+    }
+    try {
+      ['mousedown', 'mouseup', 'click'].forEach(function (type) {
+        target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window }));
+      });
+      if (typeof target.click === 'function') target.click();
+      if (target !== el && typeof el.click === 'function') el.click();
+      return true;
+    } catch (e) {
+      try { target.click(); return true; } catch (e2) { return false; }
     }
   };
 

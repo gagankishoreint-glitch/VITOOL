@@ -45,7 +45,7 @@
     for (var i = 0; i < tables.length; i++) {
       var idx = V.headerIndex(tables[i]);
       var date = V.colIndex(idx, ['exam date', 'date']);
-      var course = V.colIndex(idx, ['course title', 'course name', 'course code', 'subject']);
+      var course = V.colIndex(idx, ['course title', 'course name', 'course code', 'course detail', 'subject']);
       var time = V.colIndex(idx, ['exam time', 'time', 'timing', 'slot timing']);
       var venue = V.colIndex(idx, ['venue', 'room', 'hall', 'location', 'venue / room']);
       if (date >= 0 && course >= 0 && (time >= 0 || venue >= 0)) {
@@ -62,7 +62,7 @@
   function rowEvent(found, idx, tr) {
     var dateText = V.cellText(tr, found.date);
     var date = null;
-    var dm = String(dateText).match(/(\d{1,2}[-\/][A-Za-z]{3,9}[-\/]\d{4}|\d{1,2}[-\/]\d{1,2}[-\/]\d{4}|\d{4}-\d{1,2}-\d{1,2})/);
+    var dm = String(dateText).match(/(\d{1,2}[-\/][A-Za-z]{3,9}[-\/]\d{4}|\d{1,2}[-\/]\d{1,2}[-\/]\d{4}|\d{1,2}\.\d{1,2}\.\d{4}|\d{4}-\d{1,2}-\d{1,2})/);
     if (dm) date = V.logic.parseDateFlexible(dm[0]);
     if (!date) date = V.logic.parseDateFlexible(dateText);
     if (!date) return null;
@@ -73,7 +73,9 @@
     titleBits.push(V.cellText(tr, found.course).trim());
     var title = titleBits.filter(Boolean).join(' — ') || 'Exam';
 
-    var range = found.time >= 0 ? parseTimeRange(V.cellText(tr, found.time)) : null;
+    var timeText = found.time >= 0 ? V.cellText(tr, found.time) : '';
+    if (!parseTimeRange(timeText)) timeText = dateText; // combined "date & time" cell
+    var range = parseTimeRange(timeText);
     var start, end, allDay = false;
     if (range && range.start) {
       start = atDate(date, range.start);
@@ -138,5 +140,5 @@
   }
 
   V.modules = V.modules || {};
-  V.modules.exam = { run: run };
+  V.modules.exam = { run: run, findTable: findExamTable };
 })(typeof window !== 'undefined' ? window : globalThis);

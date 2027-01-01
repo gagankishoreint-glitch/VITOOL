@@ -109,3 +109,97 @@ html.vitool-marks-active #fixedTableContainer { display: none !important; }
 .vitool-due-cell .vitool-due-actions a { text-decoration: none; margin-right: 4px; }
 .vitool-sortable { cursor: pointer; user-select: none; }
 .vitool-sortable:hover { text-decoration: underline; }
+.vitool-alert-sub.vitool-debarred { color: #b91c1c; font-weight: 700; }
+
+/* --- Academic calendar: next upcoming event --- */
+tr.vitool-next-event td { background: rgba(34, 197, 94, 0.16) !important; }
+.vitool-next-chip {
+  display: inline-block;
+  margin-left: 6px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* --- Hide CGPA (home page privacy blur) --- */
+.vitool-cgpa-blurred {
+  filter: blur(6px);
+  transition: filter 0.15s ease;
+  cursor: help;
+  user-select: none;
+}
+.vitool-cgpa-blurred:hover { filter: none; }
+
+/* --- Home "Forthcoming Digital Assignments" countdown chips --- */
+.vitool-due-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.vitool-chip-ok { background: #bef264; color: #1a2e05; }
+.vitool-chip-soon { background: #fde68a; color: #713f12; }
+.vitool-chip-past { background: #fecaca; color: #7f1d1d; }
+
+/* --- Marks fallback strip (worst-case, outside watched container) --- */
+.vitool-marks-fallback {
+  margin: 8px 0 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* --- Attendance div-grid fallback chip --- */
+.vitool-chip-inline {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* --- Diagnostics panel (opt-in via popup) --- */
+.vitool-debug {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  width: min(560px, calc(100vw - 28px));
+  max-height: 46vh;
+  overflow: auto;
+  background: rgba(28, 28, 30, 0.97);
+  color: #e5e5ea;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  z-index: 2147483000;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.vitool-debug-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  position: sticky;
+  top: 0;
+  background: rgba(28, 28, 30, 0.97);
+}
+.vitool-debug-close {
+  background: none;
+  border: 0;
+  color: #e5e5ea;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.vitool-debug-body { margin: 0; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; }

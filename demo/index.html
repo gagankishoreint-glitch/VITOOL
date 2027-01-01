@@ -40,6 +40,7 @@
 <div class="layout">
   <nav class="rail">
     <a href="#spotlight" title="Home">🏠</a>
+    <a href="#home" title="Home Panels">🎓</a>
     <a href="#marks" title="Marks View">📊</a>
     <a href="#attendance" title="Attendance">✅</a>
     <a href="#coursepage" title="Course Page">📚</a>
@@ -57,20 +58,45 @@
       Upcoming Dues column, the material-download toolbars, the exam-calendar buttons and the
       captcha reader — all on harmless sample data.</p>
 
+    <h2 id="home">Home page — Hide CGPA + Forthcoming DA</h2>
+    <p class="note">Like the real VTOP home: the CGPA values on the right get blurred by VITOOL
+      (hover one to peek), and the Forthcoming Digital Assignments panel gains countdown chips + calendar links.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+      <div style="background:#fff;padding:12px 16px;border-radius:8px;box-shadow:0 1px 3px rgba(16,42,67,.12);min-width:340px">
+        <h3 style="margin:0 0 8px;font-size:15px">CGPA and CREDIT Status</h3>
+        <table style="box-shadow:none">
+          <tr><td>Total Credits Required :</td><td>180</td></tr>
+          <tr><td>Earned Credits :</td><td>96</td></tr>
+          <tr><td>Current CGPA :</td><td>9.21</td></tr>
+          <tr><td>Non-graded Core Requirement :</td><td>-</td></tr>
+          <tr><td>Placement Eligibility</td><td>Lagging behind in credits</td></tr>
+        </table>
+      </div>
+      <div style="background:#fff;padding:12px 16px;border-radius:8px;box-shadow:0 1px 3px rgba(16,42,67,.12);flex:1;min-width:360px">
+        <h3 style="margin:0 0 8px;font-size:15px">Forthcoming Digital Assignments</h3>
+        <table style="box-shadow:none">
+          <tr><th>#</th><th>Course Name</th><th>Title</th><th>Last Date</th><th>Uploaded</th></tr>
+          <tr><td>1</td><td>Machine Learning Lab</td><td><i>Assessment - 2</i></td><td class="fdate"></td><td>Yes</td></tr>
+          <tr><td>2</td><td>Compiler Design</td><td>Digital Assignment - 1</td><td class="fdate"></td><td>No</td></tr>
+        </table>
+      </div>
+    </div>
+
     <h2 id="attendance">Attendance</h2>
-    <p class="note">Rows &amp; numbers from ViBoot's own screenshot. VITOOL appends the “75% Alert” column on the right.</p>
+    <p class="note">New-VTOP layout (Winter Semester 2026-27): course type is inside “Course Detail”, counts are
+      “Attended Classes/Days”. VITOOL appends the “75% Alert” column on the right — skip counts even
+      when the numbers are small (e.g. 9/10 theory → 2 skips), and a must-attend warning below 75%.</p>
     <table>
-      <tr><th>Sl.No</th><th>Course Code</th><th>Course Title</th><th>Course Type</th><th>Slot</th><th>Faculty Name</th><th>Attendance Type</th><th>Attended Classes</th><th>Total Classes</th><th>Attendance Percentage</th></tr>
-      <tr><td>1</td><td>BCS101L</td><td>Computer Programming: Java</td><td>Embedded Theory</td><td>T1</td><td>Dr A</td><td>Manual</td><td>10</td><td>11</td><td>91</td></tr>
-      <tr><td>2</td><td>BCS101P</td><td>Computer Programming Lab</td><td>Embedded Lab</td><td>L31+L32</td><td>Dr A</td><td>Manual</td><td>44</td><td>50</td><td>88</td></tr>
-      <tr><td>3</td><td>MAT1011</td><td>Calculus</td><td>Theory Only</td><td>T2</td><td>Dr B</td><td>Manual</td><td>36</td><td>36</td><td>100</td></tr>
-      <tr><td>4</td><td>PHY101P</td><td>Physics Lab</td><td>Lab Only</td><td>L5+L6</td><td>Dr C</td><td>Manual</td><td>24</td><td>24</td><td>100</td></tr>
-      <tr><td>5</td><td>CHY1001</td><td>Chemistry</td><td>Theory Only</td><td>T3</td><td>Dr D</td><td>Manual</td><td>30</td><td>35</td><td>86</td></tr>
-      <tr><td>6</td><td>CHY101P</td><td>Chemistry Lab</td><td>Lab Only</td><td>L7</td><td>Dr D</td><td>Manual</td><td>20</td><td>24</td><td>84</td></tr>
-      <tr><td>7</td><td>PHY1001</td><td>Physics</td><td>Lab Only</td><td>L9</td><td>Dr C</td><td>Manual</td><td>16</td><td>18</td><td>89</td></tr>
-      <tr><td>8</td><td>MAT1021</td><td>Algebra</td><td>Theory Only</td><td>T4</td><td>Dr B</td><td>Manual</td><td>36</td><td>47</td><td>77</td></tr>
-      <tr><td>9</td><td>BCS201</td><td>Data Structures</td><td>Theory Only</td><td>T5</td><td>Dr E</td><td>Manual</td><td>37</td><td>44</td><td>85</td></tr>
-      <tr><td>10</td><td>ENG1022</td><td>Technical Report Writing</td><td>Soft Skill</td><td>T6</td><td>Dr F</td><td>Manual</td><td>23</td><td>34</td><td>68</td></tr>
+      <tr><th>Sl.No</th><th>Class Group</th><th>Course Detail</th><th>Class Detail</th><th>Faculty Detail</th><th>Attended Classes/Days</th><th>Total Classes</th><th>Attendance Percentage</th><th>Debar Status</th><th>Attendance Detail</th></tr>
+      <tr><td>1</td><td>General (Semester)</td><td>BCLE214L - Global Warming - Theory Only</td><td>VL2026270503073 - F2+TF2 - CDMM105</td><td>KAVITHA M.S - CO2</td><td>9</td><td>10</td><td>90%</td><td>-</td><td>👁</td></tr>
+      <tr><td>2</td><td>General (Semester)</td><td>BCSE209L - Machine Learning - Theory Only</td><td>VL2026270503700 - B2+TB2 - SJT516</td><td>SIVARANJINI N - SCORE</td><td>7</td><td>7</td><td>100%</td><td>-</td><td>👁</td></tr>
+      <tr><td>3</td><td>General (Semester)</td><td>BCSE209P - Machine Learning Lab - Lab Only</td><td>VL2026270503704 - L9+L10 - SJT119</td><td>SIVARANJINI N - SCORE</td><td>4</td><td>4</td><td>100%</td><td>-</td><td>👁</td></tr>
+      <tr><td>4</td><td>General (Semester)</td><td>BCSE307L - Compiler Design - Theory Only</td><td>VL2026270503707 - D2+TD2 - SJT208</td><td>BRINDHA K - SCORE</td><td>7</td><td>8</td><td>88%</td><td>-</td><td>👁</td></tr>
+      <tr><td>5</td><td>General (Semester)</td><td>BCSE307P - Compiler Design Lab - Lab Only</td><td>VL2026270504431 - L21+L22 - SJT518</td><td>BRINDHA K - SCORE</td><td>4</td><td>4</td><td>100%</td><td>-</td><td>👁</td></tr>
+      <tr><td>6</td><td>General (Semester)</td><td>BCSE309L - Cryptography and Network Security - Theory Only</td><td>VL2026270503732 - A2+TA2 - SJT715</td><td>RAMESH P.S - CPD</td><td>8</td><td>10</td><td>80%</td><td>-</td><td>👁</td></tr>
+      <tr><td>7</td><td>General (Semester)</td><td>BCSE339L - Data Engineering Fundamentals - Theory Only</td><td>VL2026270504466 - C2+TC2 - SJT127</td><td>AASEEGHA M D - SCORE</td><td>7</td><td>9</td><td>78%</td><td>-</td><td>👁</td></tr>
+      <tr><td>8</td><td>General (Semester)</td><td>BSTS302P - Advanced Competitive Coding - II - Soft Skill</td><td>VL2026270500013 - F1+TF1 - SJT201</td><td>ETHNUS (APT) - SSL</td><td>9</td><td>11</td><td>82%</td><td>-</td><td>👁</td></tr>
+      <tr><td>9</td><td>General (Semester)</td><td>ENG1022 - Technical Report Writing - Soft Skill</td><td>VL2026270500999 - G1 - SJT102</td><td>DR F - SLS</td><td>23</td><td>34</td><td>68%</td><td>-</td><td>👁</td></tr>
     </table>
 
     <h2 id="marks">Marks View</h2>
@@ -101,12 +127,26 @@
     <p class="note">VITOOL reads each course page (here: data-URL pages with relative due dates) and fills the
       “Upcoming Dues” column. Try the 📅/🗓 in a cell and the sync button above the table. Click the column header to sort.</p>
     <table>
-      <tr><th>Course Title</th><th>Course Type</th><th>Faculty Name</th><th>Dashboard</th></tr>
-      <tr><td>Computer Programming: Java</td><td>ELA</td><td>Dr A - SCOPE</td><td><a class="dash" href="#">📁</a></td></tr>
-      <tr><td>Data Structures and Algorithms</td><td>TH</td><td>Dr E - SCOPE</td><td><a class="dash" href="#">📁</a></td></tr>
-      <tr><td>Digital Systems Design</td><td>TH</td><td>Dr G - SCOPE</td><td><a class="dash" href="#">📁</a></td></tr>
-      <tr><td>Technical Report Writing</td><td>LO</td><td>Dr F - SLS</td><td><a class="dash" href="#">📁</a></td></tr>
-      <tr><td>Environmental Sciences</td><td>OC</td><td>Dr H - SAS</td><td><a class="dash none" href="#">📁</a></td></tr>
+      <tr><th>Sl.No</th><th>Class Nbr</th><th>Course Code</th><th>Course Title</th><th>Course Type</th><th>Faculty Name</th><th>Dashboard</th></tr>
+      <tr><td>1</td><td>VL2026270503700</td><td>BCSE209L</td><td>Machine Learning</td><td>TH</td><td>SIVARANJINI N - SCORE</td><td><a class="dash" href="#">📁</a></td></tr>
+      <tr><td>2</td><td>VL2026270503704</td><td>BCSE209P</td><td>Machine Learning Lab</td><td>LO</td><td>SIVARANJINI N - SCORE</td><td><span class="dashbtn" style="cursor:pointer">📁</span></td></tr>
+      <tr><td>3</td><td>VL2026270503707</td><td>BCSE307L</td><td>Compiler Design</td><td>TH</td><td>BRINDHA K - SCORE</td><td><a class="dash" href="#">📁</a></td></tr>
+      <tr><td>4</td><td>VL2026270503732</td><td>BCSE309L</td><td>Cryptography and Network Security</td><td>TH</td><td>RAMESH P.S - CPD</td><td><a class="dash" href="#">📁</a></td></tr>
+      <tr><td>5</td><td>VL2026270503073</td><td>BCLE214L</td><td>Global Warming</td><td>OC</td><td>KAVITHA M.S - CO2</td><td><a class="dash none" href="#">📁</a></td></tr>
+    </table>
+    <p class="note">Row 2's dashboard is a <code>data-href</code> icon button (like the new UI), not an anchor — VITOOL resolves both.</p>
+
+    <h2 id="calendar">Academic Calendar</h2>
+    <p class="note">Winter Semester 2026-27 style rows with dotted dates and ranges (dates below are generated
+      relative to today). VITOOL highlights the next upcoming event and adds Google Calendar links + .ics sync.</p>
+    <table id="acadcal">
+      <tr><th>Date</th><th>Day</th><th>Details</th></tr>
+      <tr><td class="dcell"></td><td class="daycell"></td><td>Commencement of Winter Semester 2026-27</td></tr>
+      <tr><td class="dcell"></td><td class="daycell"></td><td>Winter Vacation for the students (15 Days)</td></tr>
+      <tr><td class="dcell"></td><td class="daycell"></td><td>Course wish list registration by students</td></tr>
+      <tr><td class="dcell"></td><td class="daycell"></td><td>Continuous Assessment Test - 1</td></tr>
+      <tr><td class="dcell"></td><td class="daycell"></td><td>Last date for the upload of the assignments and project reports</td></tr>
+      <tr><td class="dcell"></td><td class="daycell"></td><td>Commencement of final assessment test for theory courses / components</td></tr>
     </table>
 
     <h2 id="coursepage">Course Page — Materials</h2>
@@ -181,8 +221,37 @@
       'DA submission closing date: ' + fmt(plusDays(4)),
       'No assignments scheduled this semester.'
     ];
-    document.querySelectorAll('a.dash').forEach(function (a, i) {
-      a.href = page('<p>' + dues[i] + '</p>');
+    document.querySelectorAll('.dash, .dashbtn').forEach(function (a, i) {
+      var url = page('<p>' + dues[i] + '</p>');
+      if (a.classList.contains('dashbtn')) a.dataset.href = url;
+      else a.href = url;
+    });
+
+    // forthcoming DA dates (dd-mm-yyyy, relative)
+    document.querySelectorAll('.fdate').forEach(function (cell, i) {
+      var d = plusDays(i === 0 ? 3 : 1);
+      cell.textContent = String(d.getDate()).padStart(2, '0') + '-' +
+        String(d.getMonth() + 1).padStart(2, '0') + '-' + d.getFullYear();
+    });
+
+    // academic-calendar rows: dotted dates relative to today
+    // (past single, vacation range, "&" pair, CAT range, two future singles)
+    var calPatterns = [[-5], [2, 6], [10, 11], [15, 22], [40], [60]];
+    function dot(d) {
+      return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear();
+    }
+    var dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    document.querySelectorAll('#acadcal .dcell').forEach(function (cell, i) {
+      var p = calPatterns[i];
+      var a = plusDays(p[0]);
+      var b = p.length > 1 ? plusDays(p[1]) : a;
+      cell.textContent = p.length > 1
+        ? (i === 2 ? dot(a) + ' & ' + dot(b) : dot(a) + ' to ' + dot(b))
+        : dot(a);
+      var dayCell = cell.parentElement.querySelector('.daycell');
+      if (dayCell) dayCell.textContent = p.length > 1
+        ? dayNames[a.getDay()] + ' to ' + dayNames[b.getDay()]
+        : dayNames[a.getDay()];
     });
 
     document.querySelectorAll('a.mat').forEach(function (a, i) {
@@ -229,6 +298,8 @@
 <script src="../extension/content/marks.js"></script>
 <script src="../extension/content/courses.js"></script>
 <script src="../extension/content/exam.js"></script>
+<script src="../extension/content/calendar.js"></script>
+<script src="../extension/content/debug.js"></script>
 <script src="../extension/content/captcha.js"></script>
 <script src="../extension/content/main.js"></script>
 </body>

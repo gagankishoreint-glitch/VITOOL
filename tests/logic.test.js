@@ -127,6 +127,30 @@ test('dates: daysUntil and upcoming due', () => {
   assert.equal(L.findUpcomingDue([L.parseDateFlexible('01-Oct-2022')], now), null);
 });
 
+test('dates: parses dotted dd.mm.yyyy (new VTOP academic calendar)', () => {
+  assert.equal(L.formatDate(L.parseDateFlexible('05.10.2026')), '05-Oct-2026');
+  assert.equal(L.formatDate(L.parseDateFlexible('24.01.2027')), '24-Jan-2027');
+  assert.equal(L.parseDateFlexible('32.13.2027'), null);
+});
+
+test('dates: extractDateRanges handles calendar rows', () => {
+  const one = L.extractDateRanges('05.10.2026 & 06.10.2026');
+  assert.equal(one.length, 1);
+  assert.equal(L.formatDate(one[0].start), '05-Oct-2026');
+  assert.equal(L.formatDate(one[0].end), '06-Oct-2026');
+
+  const range = L.extractDateRanges('02.12.2026 to 04.12.2026');
+  assert.equal(range.length, 1);
+  assert.equal(L.formatDate(range[0].end), '04-Dec-2026');
+
+  const single = L.extractDateRanges('26.01.2027');
+  assert.equal(single.length, 1);
+  assert.equal(L.formatDate(single[0].start), L.formatDate(single[0].end));
+
+  const two = L.extractDateRanges('10.03.2027 Ramzan. 22.03.2027 Holi');
+  assert.equal(two.length, 2);
+});
+
 test('dates: extractDueDates prefers dates near due keywords', () => {
   const text = 'Semester begins 01-Aug-2022. Digital Assignment due date: 05-Nov-2022 (10 days left). Exam on 20-Nov-2022.';
   const dates = L.extractDueDates(text);

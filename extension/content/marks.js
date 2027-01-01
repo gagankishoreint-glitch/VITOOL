@@ -18,6 +18,7 @@
   var V = global.VITOOL || (global.VITOOL = {});
 
   var observed = new WeakMap(); // container -> {hash, observer}
+  var summarized = new WeakSet(); // original tables already given a fallback strip
 
   function isMarksTable(table) {
     var idx = V.headerIndex(table);
@@ -50,8 +51,8 @@
     var cMax = V.colIndex(idx, ['max. mark', 'max mark', 'maximum mark', 'max. marks']);
     var cPct = V.colIndex(idx, ['weightage %', 'weightage']);
     var cStatus = V.colIndex(idx, ['status']);
-    var cScored = V.colIndex(idx, ['scored mark', 'scored marks', 'mark scored']);
-    var cWMark = V.colIndex(idx, ['weightage mark', 'weightage scored', 'weighted mark']);
+    var cScored = V.colIndex(idx, ['scored mark', 'scored marks', 'mark scored', 'secured mark', 'obtained mark', 'mark obtained', 'scored']);
+    var cWMark = V.colIndex(idx, ['weightage mark', 'weightage scored', 'weighted mark', 'weighted scored']);
     var cLost = V.colIndex(idx, ['lost weightage', 'lost']);
     var rows = [];
     var trs = [];
@@ -203,6 +204,7 @@
     }
     list.forEach(ensure);
     document.documentElement.classList.add('vitool-marks-active');
+    fallbackSummaries();
   }
 
   V.modules = V.modules || {};

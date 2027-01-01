@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "VITOOL — ViBoot Alternative for Mac",
   "short_name": "VITOOL",
-  "version": "1.0.0",
+  "version": "1.2.1",
   "description": "Enhance VTOP on macOS (Chrome, Edge, Brave, Arc & Safari): quick-nav bar, 75% attendance alerts, marks/FAT totals, DA due dates with Calendar export, renamed material downloads, captcha auto-fill.",
   "icons": {
     "16": "icons/icon16.png",
@@ -21,7 +21,7 @@
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": ["storage", "downloads"],
+  "permissions": ["storage", "downloads", "scripting", "activeTab"],
   "host_permissions": [
     "https://vtop.vit.ac.in/*",
     "https://vtopcc.vit.ac.in/*"
@@ -41,6 +41,8 @@
         "content/marks.js",
         "content/courses.js",
         "content/exam.js",
+        "content/calendar.js",
+        "content/debug.js",
         "content/captcha.js",
         "content/main.js"
       ],
