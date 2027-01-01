@@ -18,8 +18,10 @@ every request goes to VTOP itself, from your Mac.
 
 ## ⚡ Fastest install (Mac)
 
-1. Download [`vitool-chrome.zip` from the latest release](https://github.com/gagankishoreint-glitch/VITOOL/releases/latest)
-   and unzip it.
+1. Download the repo ZIP (green **Code** button on GitHub) and unzip it —
+   or grab `vitool-chrome.zip` from [Releases](https://github.com/gagankishoreint-glitch/VITOOL/releases/latest)
+   when a release is published (maintainers: `bash scripts/package.sh`
+   then `gh release create v1.2.0 dist/vitool-*.zip`).
 2. **Double-click `install.command`** inside the unzipped folder — it
    copies VITOOL to `~/Applications/VITOOL-extension` and opens your
    browser's extensions page. (Or one line in Terminal:

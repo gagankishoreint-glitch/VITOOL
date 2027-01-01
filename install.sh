@@ -3,28 +3,43 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/gagankishoreint-glitch/VITOOL/main/install.sh | bash
 #
-# Downloads the latest release zip, installs it to
-# ~/Applications/VITOOL-extension, and opens your browser's extensions
-# page. You still do the final 3 clicks (Developer mode -> Load unpacked)
-# because Chrome reserves those for a human — everything else is done.
+# Downloads VITOOL (release zip if published, else the repo tarball),
+# installs it to ~/Applications/VITOOL-extension, and opens your
+# browser's extensions page. You still do the final 3 clicks (Developer
+# mode -> Load unpacked) because Chrome reserves those for a human —
+# everything else is done for you.
 set -e
 
-ZIP_URL="https://github.com/gagankishoreint-glitch/VITOOL/releases/latest/download/vitool-chrome.zip"
 DEST="$HOME/Applications/VITOOL-extension"
 TMP="$(mktemp -d)"
+EXTDIR=""
 
-echo "==> Downloading VITOOL (Chrome/Edge/Brave/Arc build)…"
-if ! curl -fL --progress-bar "$ZIP_URL" -o "$TMP/vitool.zip"; then
-  echo "Download failed. Grab the zip manually from:"
-  echo "  https://github.com/gagankishoreint-glitch/VITOOL/releases/latest"
+echo "==> Downloading VITOOL…"
+ZIP_URL="https://github.com/gagankishoreint-glitch/VITOOL/releases/latest/download/vitool-chrome.zip"
+if curl -fsSL "$ZIP_URL" -o "$TMP/pkg.zip" 2>/dev/null; then
+  mkdir -p "$TMP/unzip"
+  unzip -qo "$TMP/pkg.zip" -d "$TMP/unzip"
+  EXTDIR="$TMP/unzip"
+else
+  echo "    (no release asset yet — using repo tarball)"
+  TAR_URL="https://codeload.github.com/gagankishoreint-glitch/VITOOL/tar.gz/refs/heads/arena/b71db2ef-vitool"
+  curl -fL --progress-bar "$TAR_URL" -o "$TMP/pkg.tar.gz"
+  mkdir -p "$TMP/src"
+  tar -xzf "$TMP/pkg.tar.gz" -C "$TMP/src"
+  EXTDIR="$(find "$TMP/src" -maxdepth 2 -type d -name extension | head -n 1)"
+fi
+
+if [ -z "$EXTDIR" ] || [ ! -f "$EXTDIR/manifest.json" ]; then
+  echo "Install failed: extension folder not found after download."
+  echo "Grab it manually: https://github.com/gagankishoreint-glitch/VITOOL/releases/latest"
+  rm -rf "$TMP"
   exit 1
 fi
 
 echo "==> Installing to $DEST …"
-mkdir -p "$TMP/unzip" "$HOME/Applications"
-unzip -qo "$TMP/vitool.zip" -d "$TMP/unzip"
+mkdir -p "$HOME/Applications"
 rm -rf "$DEST"
-cp -R "$TMP/unzip" "$DEST"
+cp -R "$EXTDIR" "$DEST"
 rm -rf "$TMP"
 
 BROWSER=""; URL="chrome://extensions/"
